@@ -2,8 +2,8 @@ package main_test
 
 import (
 	"fmt"
-	"io/ioutil"
 	"net/http"
+	"os"
 	"os/exec"
 	"path/filepath"
 
@@ -143,7 +143,7 @@ func writeFlyRC(homeDirectory, serverURL string) error {
 		return err
 	}
 
-	return ioutil.WriteFile(filepath.Join(homeDirectory, ".flyrc"), data, 0644)
+	return os.WriteFile(filepath.Join(homeDirectory, ".flyrc"), data, 0644)
 }
 
 func newMockServer(version string) *ghttp.Server {

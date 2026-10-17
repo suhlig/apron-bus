@@ -7,7 +7,7 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/concourse/fly/rc"
+	"github.com/concourse/concourse/fly/rc"
 	"github.com/jessevdk/go-flags"
 	"github.com/suhlig/apron-bus/atc"
 )
@@ -43,7 +43,7 @@ func main() {
 			fmt.Fprintf(os.Stderr, "apron-bus: looking up API endpoint for target %v\n", apronBusArgs.TargetName)
 		}
 
-		target, ok := flyTargets.Targets[apronBusArgs.TargetName]
+		target, ok := flyTargets[apronBusArgs.TargetName]
 
 		if !ok {
 			fmt.Fprintf(os.Stderr, "apron-bus: Error - could not find target %v\n", apronBusArgs)
@@ -89,6 +89,7 @@ func main() {
 		fmt.Fprintf(os.Stderr, "apron-bus: invoking %v\n", strings.Join(args, " "))
 	}
 
+	// #nosec G204,G702 -- the whole point of this tool: exec the version-matched fly binary; args pass via argv, not a shell
 	if err := syscall.Exec(pathToFly, args, os.Environ()); err != nil {
 		fmt.Fprintf(os.Stderr, "apron-bus: Error - could not invoke %v: %v\n", pathToFly, err)
 		os.Exit(1)
@@ -102,7 +103,7 @@ func parseArgs() *Args {
 	parser.NamespaceDelimiter = "-"
 
 	argsCopy := os.Args
-	parser.ParseArgs(argsCopy) // ignoring errors because fly will handle them
+	_, _ = parser.ParseArgs(argsCopy) // ignoring errors because fly will handle them
 
 	return &args
 }
