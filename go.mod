@@ -3,7 +3,7 @@ module github.com/suhlig/apron-bus
 go 1.27.1
 
 require (
-	github.com/concourse/concourse v1.6.1-0.20260925200030-b188e99f7aa0
+	github.com/concourse/concourse v1.6.1-0.20261124164729-dacd4b0434c3
 	github.com/jessevdk/go-flags v1.6.1
 	github.com/onsi/ginkgo/v2 v2.39.1
 	github.com/onsi/gomega v1.47.7
