@@ -36,3 +36,13 @@ A freshly installed version needs `flyX.Y.Z -t <target> login` once.
 ```command
 $ npx skills add suhlig/apron-bus --skill apron-bus -g
 ```
+
+# Updating the Concourse dependency
+
+`github.com/concourse/concourse` is not consumable via release tags: its `go.mod` has no `/vN` suffix, so Go ignores the `v5`–`v8` tags, and `go get -u` never moves the pseudo-version. Pin the commit of the release that matches your server instead:
+
+```command
+$ git ls-remote --tags https://github.com/concourse/concourse | grep 'refs/tags/vX.Y.Z$'
+$ go get github.com/concourse/concourse@<commit>
+$ go mod tidy && go test ./...
+```
