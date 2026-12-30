@@ -13,3 +13,26 @@ Takes you to your aircraft.
 ```command
 $ go install github.com/suhlig/apron-bus@latest
 ```
+
+Link it as `fly` somewhere early in your `$PATH`, e.g. `ln -s "$(command -v apron-bus)" ~/bin/fly`.
+
+# Installing fly versions
+
+`apron-bus` does not download anything. If it reports `could not find flyX.Y.Z in $PATH`, fetch that version from the Concourse server itself (Apple Silicon shown), using the `api` URL of your target in `~/.flyrc`:
+
+```command
+$ curl -fL "<api-url>/api/v1/cli?arch=arm64&platform=darwin" -o ~/bin/flyX.Y.Z
+$ chmod +x ~/bin/flyX.Y.Z
+$ xattr -dr com.apple.quarantine ~/bin/flyX.Y.Z
+$ ~/bin/flyX.Y.Z --version
+```
+
+A freshly installed version needs `flyX.Y.Z -t <target> login` once.
+
+# Agent skill
+
+[`skills/apron-bus/SKILL.md`](skills/apron-bus/SKILL.md) teaches coding agents how to fix the above. Install it globally with the [skills CLI](https://github.com/vercel-labs/skills):
+
+```command
+$ npx skills add suhlig/apron-bus --skill apron-bus -g
+```
